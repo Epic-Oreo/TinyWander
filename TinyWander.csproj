@@ -110,7 +110,6 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="notes.md" />
   </ItemGroup>
   <!--
     TinyLib: the project next to this repo when it's there (../TinyLib, as in the TinyT workspace),

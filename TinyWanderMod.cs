@@ -10,7 +10,7 @@ using UnityEngine;
 namespace TinyWander
 {
   /// <summary>
-  /// You are a little guy on the farm (plan: notes.md): in a loaded farm you control the farm's starter
+  /// You are a little guy on the farm (plan: notes/tinywander.md in the TinyT workspace): in a loaded farm you control the farm's starter
   /// guy (a joiner in TinyMultiplayer gets a spawned copy instead), WASD/arrows walk it and the camera
   /// stays on it. /wander (or the menu) turns it off, for testing, and gives the starter its jobs back.
   /// </summary>
@@ -210,7 +210,7 @@ namespace TinyWander
       _avatar = guy.gameObject;
       _switchedOff.Clear();
       SwitchOffWorker(guy, _switchedOff);
-      if (_switchedOff.Count > 0) Log.Msg("Switched off on the avatar: " + string.Join(", ", _switchedOff.Select(m => m.GetType().Name))); // open question in notes.md
+      if (_switchedOff.Count > 0) Log.Msg("Switched off on the avatar: " + string.Join(", ", _switchedOff.Select(m => m.GetType().Name))); // open question in notes/tinywander.md
       _wanderer = _avatar.AddComponent<Wanderer>();
     }
 
