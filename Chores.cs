@@ -107,8 +107,8 @@ namespace TinyWander
       foreach (var c in m.itemsToCarry)
       {
         // Tag Carry: landed (BounceItem sets it last) and no worker has claimed it (SetTask clears it).
-        if (c == null || c.obToCarry == null || !c.obToCarry.activeInHierarchy || !c.obToCarry.CompareTag(Manager.tag_Carry)) continue;
-        if (((Vector2)(c.transRef.position - at)).sqrMagnitude <= PickupRadius * PickupRadius) Found.Add(c);
+        if (c == null || c.obToCarry == null || ((Vector2)(c.transRef.position - at)).sqrMagnitude > PickupRadius * PickupRadius) continue;
+        if (c.obToCarry.activeInHierarchy && c.obToCarry.CompareTag(Manager.tag_Carry)) Found.Add(c);
       }
       if (Found.Count == 0) return 0;
 
