@@ -18,7 +18,7 @@ namespace TinyWander
         "- Space (hold): plant or harvest\n\n" +
         "Change them in Settings, under Controls. The C button on the TinyT menu opens Settings.\n\n" +
         "Your little guy no longer takes jobs. Your other workers carry on as normal.\n\n" +
-        "To get the normal camera and your worker back, press Turn walking off in the TinyT menu, or type /wander off in the console.");
+        "To get the normal camera and your worker back, press Turn walking off in the TinyT menu, or type /wander off in the console.", "Sun Hat");
 
       TinyUI.AddGuidePage(Mod, "Working by hand",
         "You can only work on tiles near you: up to 2 tiles away in every direction. Walk closer to reach more. Menus work from anywhere.\n\n" +
@@ -29,12 +29,12 @@ namespace TinyWander
         "HARVEST\n" +
         "Hold the same key on a ripe plant.\n\n" +
         "PICK UP\n" +
-        "Walk over dropped items to put them in storage.");
+        "Walk over dropped items to put them in storage.", "Carrot");
 
       TinyUI.AddGuidePage(Mod, "Walking with friends",
         "With TinyMultiplayer, everyone walks their own little guy, with their name above it.\n\n" +
         "The host is the farm's first little guy. Friends who join each get an extra one.\n\n" +
-        "Everyone needs TinyWander to see each other walk. A friend without it can still play normally.");
+        "Everyone needs TinyWander to see each other walk. A friend without it can still play normally.", "Top Hat");
     }
   }
 }
