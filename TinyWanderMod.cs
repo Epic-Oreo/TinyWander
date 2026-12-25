@@ -55,6 +55,7 @@ namespace TinyWander
       WanderNet.Init();
       Watering.Init();
       Chores.Init();
+      Guide.Register();
       TinyUI.AddMenuSection("TinyWander", () =>
       {
         if (GUILayout.Button(_enabled ? "Turn walking off" : "Turn walking on")) SetEnabled(!_enabled);
