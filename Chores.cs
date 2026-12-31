@@ -17,8 +17,6 @@ namespace TinyWander
     private static readonly List<Manager.CarryItem> Found = new List<Manager.CarryItem>();
     private static readonly List<LittleGuy.ItemHeld> Held = new List<LittleGuy.ItemHeld>();
 
-    private static bool Active => TinyWanderMod.Wandering && !ModNet.IsJoiner;
-
     // Hold times, like the game's sickle (1 s to cut a plant by hand).
     private const float PlantSeconds = 0.5f, HarvestSeconds = 1f;
     private const string Channel = "TinyWander/chore";
@@ -30,7 +28,7 @@ namespace TinyWander
     private static void OnRequest(byte from, byte[] data)
     {
       var m = Manager.instance;
-      if (!Active || m == null || m.farmTilemap == null || data == null || data.Length < 8 || !TinyWanderMod.InFarm) return;
+      if (ModNet.IsJoiner || m == null || m.farmTilemap == null || data == null || data.Length < 8 || !TinyWanderMod.InFarm) return;
       var cell = new Vector3Int(BitConverter.ToInt32(data, 0), BitConverter.ToInt32(data, 4), 0);
       if (Reach.InReachOf(m, from, cell)) DoChore(m, m.GetFarmTileAt(cell.x, cell.y));
     }
@@ -46,7 +44,7 @@ namespace TinyWander
       var m = Manager.instance;
       if (m == null || !TinyWanderMod.InFarm) { Timer.Reset(); return; }
       Hold(m);
-      if (!Active) return;
+      if (ModNet.IsJoiner) return; // the host does it, also for its friends while its own little guy is off (/wander off)
       Transform me = TinyWanderMod.Avatar;
       if (me != null && CollectNear(m, me.position) > 0 && Manager.audioManagerSet)
         Manager.audioManager.PlayAudio_SoundEffect(Manager.audioManager.pickupItemsSound, 1f, "guy_pickup", me.gameObject);
@@ -107,8 +105,8 @@ namespace TinyWander
       foreach (var c in m.itemsToCarry)
       {
         // Tag Carry: landed (BounceItem sets it last) and no worker has claimed it (SetTask clears it).
-        if (c == null || c.obToCarry == null || !c.obToCarry.activeInHierarchy || !c.obToCarry.CompareTag(Manager.tag_Carry)) continue;
-        if (((Vector2)(c.transRef.position - at)).sqrMagnitude <= PickupRadius * PickupRadius) Found.Add(c);
+        if (c == null || c.obToCarry == null || ((Vector2)(c.transRef.position - at)).sqrMagnitude > PickupRadius * PickupRadius) continue;
+        if (c.obToCarry.activeInHierarchy && c.obToCarry.CompareTag(Manager.tag_Carry)) Found.Add(c);
       }
       if (Found.Count == 0) return 0;
 

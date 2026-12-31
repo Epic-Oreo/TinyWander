@@ -10,7 +10,7 @@ Walk around your farm, water and plant by hand, and pick up the harvest yourself
 ![Game](https://img.shields.io/badge/game-Tiny%20Terraces-6aa84f?style=for-the-badge)
 ![MelonLoader](https://img.shields.io/badge/MelonLoader-0.7.3-c27c4e?style=for-the-badge)
 ![Needs](https://img.shields.io/badge/needs-TinyLib-4e8cc2?style=for-the-badge)
-![Version](https://img.shields.io/badge/version-0.1.0-e6b85c?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-0.2.0-e6b85c?style=for-the-badge)
 
 [TinyLib](https://github.com/Epic-Oreo/TinyLib) · [TinyMultiplayer](https://github.com/Epic-Oreo/TinyMultiplayer) · [TinyUtility](https://github.com/Epic-Oreo/TinyUtility) · [TinyT.ExampleContent](https://github.com/Epic-Oreo/TinyT.ExampleContent)
 

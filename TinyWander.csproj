@@ -102,6 +102,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="TinyWanderMod.cs" />
+    <Compile Include="Guide.cs" />
     <Compile Include="Wanderer.cs" />
     <Compile Include="Reach.cs" />
     <Compile Include="WanderNet.cs" />
