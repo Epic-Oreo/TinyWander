@@ -3,7 +3,7 @@ using System.Runtime.InteropServices;
 using MelonLoader;
 using TinyWander;
 
-[assembly: MelonInfo(typeof(TinyWanderMod), "TinyWander", "0.1.0", "Epic Oreo")]
+[assembly: MelonInfo(typeof(TinyWanderMod), "TinyWander", "0.2.0", "Epic Oreo")]
 [assembly: MelonGame("", "")]
 [assembly: AssemblyTitle("TinyWander")]
 [assembly: AssemblyProduct("TinyWander")]
